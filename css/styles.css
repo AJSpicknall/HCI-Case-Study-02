@@ -301,6 +301,67 @@ select {
 }
 
 /* ==============================
+    Eligibility Form
+============================== */
+
+.question-group {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    margin: 24px 0;
+}
+
+.question-group legend {
+    color: var(--primary);
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: var(--target-size);
+    padding: 12px 16px;
+    margin-top: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.radio-option:hover {
+    background-color: #e2e8f0;
+}
+
+.radio-option:has(input:checked) {
+    background-color: #e2e8f0;
+    border-color: var(--primary);
+}
+
+.radio-option:focus-within {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+}
+
+.radio-option input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+}
+
+.error-message {
+    color: var(--error);
+    font-weight: bold;
+}
+
+.error-message:empty {
+    margin: 0;
+    padding: 0;
+}
+
+/* ==============================
     Footer
 ============================== */
 

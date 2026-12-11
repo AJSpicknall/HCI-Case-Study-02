@@ -1,14 +1,29 @@
 ========================================
-Entry 02 – Prototype Development and Refinement
+Entry 01 – Prototype Development and Refinement
 ========================================
 
 AI Tool: ChatGPT
 Date: 12/10/2026
 
-Prompt: Can you please clean up any errors, grammatical as well, for my site?
+Prompt: Can you please help me clean up my overall code, grammatical as well, for my site? Help me make sure the structure is good and that the functionality is accessible.
 
 Generated Code:
 - HTML clean up and semantic elements.
 - Aided with CSS styling, responsive layouts, and interactive component states.
 - Helped to make sure that the JavaScript functionality worked for expandable content.
-- Made sure I complied with all ARIA attributes and keyboard accessibility features.
+- Assisted with implementing ARIA attributes and keyboard accessibility features.
+
+Manual Modifications:
+
+- Adjusted the website's layout, styling, and written content.
+- Adjusted interactive element sizing and spacing to meet accessibility requirements.
+- Refined the overall appearance of the website.
+
+Testing and Verification:
+
+- Tested the website's functionality through Live Server.
+- Verified keyboard navigation and visible focus indicators.
+- Tested expandable content and interactive button states.
+- Verified that buttons met the minimum 48 x 48 px target size.
+- Tested the website's responsiveness on desktop and mobile screen sizes.
+
