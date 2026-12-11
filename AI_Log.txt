@@ -20,10 +20,11 @@ Manual Modifications:
 - Refined the overall appearance of the website.
 
 Testing and Verification:
-- Tested navigation between the introduction and eligibility screens.
-- Verified eligibility validation for different radio button selections.
-- Tested error messages and required field validation.
-- Verified interactive elements met the minimum 48 x 48 px target size.
+- Tested navigation between the eligibility and personal information screens.
+- Verified required fields and personal information validation.
+- Tested date of birth, license number, and email address validation.
+- Verified that previously entered information was retained when navigating between screens.
+- Verified interactive target sizes met the minimum 48 x 48 px requirement.
 - Tested keyboard navigation and visible focus indicators.
-- Verified that no JavaScript errors appeared in the browser console.
+- Checked the browser console for JavaScript errors.
 

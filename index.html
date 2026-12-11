@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +8,6 @@
     <title>Driver's License Renewal | Utah DLD Prototype</title>
 
     <link rel="stylesheet" href="css/styles.css">
-
     <script src="js/script.js" defer></script>
 </head>
 
@@ -41,8 +41,7 @@
 
                 <ol class="progress-list">
 
-                    <li class="progress-step current"
-                        aria-current="step">
+                    <li class="progress-step current" aria-current="step">
                         <span class="step-number">1</span>
                         <span>Introduction</span>
                     </li>
@@ -80,7 +79,9 @@
             </div>
 
             <!-- Screen 1: Renewal Introduction -->
-            <section id="step-1" class="renewal-screen" aria-labelledby="step-1-heading">
+            <section id="step-1"
+                    class="renewal-screen"
+                    aria-labelledby="step-1-heading">
 
                 <p class="step-label">Step 1 of 5</p>
 
@@ -118,6 +119,7 @@
                 </button>
 
                 <div id="renewal-requirements" hidden>
+
                     <p>
                         This prototype demonstrates a simulated
                         driver's license renewal process.
@@ -128,9 +130,11 @@
                         No information will be submitted to the
                         Utah Driver License Division.
                     </p>
+
                 </div>
 
                 <div class="button-group">
+
                     <button type="button"
                             id="start-renewal"
                             class="btn btn-primary">
@@ -138,44 +142,248 @@
                         Start Renewal
 
                     </button>
+
                 </div>
 
             </section>
 
             <!-- Screen 2: Eligibility Verification -->
-            <section id="step-2" class="renewal-screen" aria-labelledby="step-2-heading" hidden>
+            <section id="step-2"
+                    class="renewal-screen"
+                    aria-labelledby="step-2-heading"
+                    hidden>
+
                 <p class="step-label">Step 2 of 5</p>
-                <h2 id="step-2-heading" tabindex="-1">Verify Your Eligibility</h2>
-                <p>Answer the following questions to determine whether you can continue with the simulated online renewal process.</p>
+
+                <h2 id="step-2-heading" tabindex="-1">
+                    Verify Your Eligibility
+                </h2>
+
+                <p>
+                    Answer the following questions to determine
+                    whether you can continue with the simulated
+                    online renewal process.
+                </p>
+
                 <form id="eligibility-form">
+
+                    <!-- Question 1 -->
                     <fieldset class="question-group">
-                        <legend>1. Do you currently have a Utah driver's license?</legend>
+
+                        <legend>
+                            1. Do you currently have a Utah driver's license?
+                        </legend>
+
                         <label class="radio-option" for="license-yes">
-                            <input type="radio" id="license-yes" name="utah-license" value="yes" required>
+
+                            <input type="radio"
+                                id="license-yes"
+                                name="utah-license"
+                                value="yes"
+                                required>
+
                             Yes
+
                         </label>
+
                         <label class="radio-option" for="license-no">
-                            <input type="radio" id="license-no" name="utah-license" value="no" required>
+
+                            <input type="radio"
+                                id="license-no"
+                                name="utah-license"
+                                value="no"
+                                required>
+
                             No
+
                         </label>
+
                     </fieldset>
+
+                    <!-- Question 2 -->
                     <fieldset class="question-group">
-                        <legend>2. Is your personal information on your driver's license still correct?</legend>
+
+                        <legend>
+                            2. Is your personal information on your
+                            driver's license still correct?
+                        </legend>
+
                         <label class="radio-option" for="information-yes">
-                            <input type="radio" id="information-yes" name="information-current" value="yes" required>
+
+                            <input type="radio"
+                                id="information-yes"
+                                name="information-current"
+                                value="yes"
+                                required>
+
                             Yes
+
                         </label>
+
                         <label class="radio-option" for="information-no">
-                            <input type="radio" id="information-no" name="information-current" value="no" required>
+
+                            <input type="radio"
+                                id="information-no"
+                                name="information-current"
+                                value="no"
+                                required>
+
                             No
+
                         </label>
+
                     </fieldset>
-                    <div id="eligibility-error" class="error-message" role="alert"></div>
+
+                    <!-- Eligibility error message -->
+                    <div id="eligibility-error"
+                        class="error-message"
+                        role="alert"></div>
+
+                    <!-- Navigation buttons -->
                     <div class="button-group">
-                        <button type="button" id="eligibility-back" class="btn btn-secondary">Back</button>
-                        <button type="submit" id="eligibility-continue" class="btn btn-primary">Continue</button>
+
+                        <button type="button"
+                                id="eligibility-back"
+                                class="btn btn-secondary">
+
+                            Back
+
+                        </button>
+
+                        <button type="submit"
+                                id="eligibility-continue"
+                                class="btn btn-primary">
+
+                            Continue
+
+                        </button>
+
                     </div>
+
                 </form>
+
+            </section>
+
+            <!-- Screen 3: Personal Information -->
+            <section id="step-3"
+                    class="renewal-screen"
+                    aria-labelledby="step-3-heading"
+                    hidden>
+
+                <p class="step-label">Step 3 of 5</p>
+
+                <h2 id="step-3-heading" tabindex="-1">
+                    Enter Your Personal Information
+                </h2>
+
+                <p>
+                    Please provide the following information
+                    to continue with your driver's license renewal.
+                </p>
+
+                <p class="form-notice">
+                    Please use fictional information only.
+                    All fields are required.
+                </p>
+
+                <form id="information-form" autocomplete="off">
+
+                    <!-- Full name -->
+                    <div class="form-group">
+
+                        <label for="full-name">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                            id="full-name"
+                            name="full-name"
+                            placeholder="John Smith"
+                            aria-describedby="information-error"
+                            required>
+
+                    </div>
+
+                    <!-- Date of birth -->
+                    <div class="form-group">
+
+                        <label for="date-of-birth">
+                            Date of Birth
+                        </label>
+
+                        <input type="date"
+                            id="date-of-birth"
+                            name="date-of-birth"
+                            required>
+
+                    </div>
+
+                    <!-- Driver's license number -->
+                    <div class="form-group">
+
+                        <label for="license-number">
+                            Driver's License Number
+                        </label>
+
+                        <input type="text"
+                            id="license-number"
+                            name="license-number"
+                            inputmode="numeric"
+                            pattern="[0-9]{9}"
+                            maxlength="9"
+                            placeholder="123456789"
+                            aria-describedby="license-hint"
+                            required>
+
+                        <p id="license-hint" class="field-hint">
+                            Enter a fictional nine-digit license number.
+                        </p>
+
+                    </div>
+
+                    <!-- Email address -->
+                    <div class="form-group">
+
+                        <label for="email-address">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                            id="email-address"
+                            name="email-address"
+                            placeholder="john@example.com"
+                            required>
+
+                    </div>
+
+                    <!-- Personal information error message -->
+                    <div id="information-error"
+                        class="error-message"
+                        role="alert"></div>
+
+                    <!-- Navigation buttons -->
+                    <div class="button-group">
+
+                        <button type="button"
+                                id="information-back"
+                                class="btn btn-secondary">
+
+                            Back
+
+                        </button>
+
+                        <button type="submit"
+                                id="information-continue"
+                                class="btn btn-primary">
+
+                            Continue
+
+                        </button>
+
+                    </div>
+
+                </form>
+
             </section>
 
             <!-- Additional renewal screens will go here -->
@@ -186,12 +394,15 @@
 
     <!-- Website footer -->
     <footer class="site-footer">
+
         <p>
             Utah DLD Renewal Redesign | CS 3650
         </p>
+
         <p>
             Created by AJ Spicknall
         </p>
+
     </footer>
 
 </body>
