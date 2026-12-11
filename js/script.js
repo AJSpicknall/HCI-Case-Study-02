@@ -39,6 +39,9 @@ const renewalScreens =
 const progressSteps =
     document.querySelectorAll(".progress-step");
 
+const statusMessage =
+    document.getElementById("status-message");
+
 function showStep(stepNumber) {
 
     const targetScreen =
@@ -86,7 +89,7 @@ function showStep(stepNumber) {
     );
 
     if (heading) {
-        heading.focus();
+        heading.focus({ preventScroll: true });
     }
 
     // Return to the top of the page
@@ -160,7 +163,6 @@ eligibilityForm.addEventListener("submit", event => {
 
     eligibilityError.textContent = "";
 
-    // Continue to personal information
     showStep(3);
 
 });
@@ -188,7 +190,6 @@ let personalInformation = {};
 // Date of Birth Validation
 // ==============================
 
-// Get today's date in the user's local timezone
 const today = new Date();
 
 const localDate = new Date(
@@ -285,16 +286,158 @@ informationForm.addEventListener("submit", event => {
 
         });
 
-    // Continue to the review screen when available
-    if (document.getElementById("step-4")) {
+    // Populate the review screen
+    populateReview();
 
-        showStep(4);
+    // Continue to the review screen
+    showStep(4);
+
+});
+
+// ==============================
+// Review and Submission Screen
+// ==============================
+
+const reviewForm =
+    document.getElementById("review-form");
+
+const reviewError =
+    document.getElementById("review-error");
+
+const confirmInformation =
+    document.getElementById("confirm-information");
+
+const submitRenewal =
+    document.getElementById("submit-renewal");
+
+// ==============================
+// Date Formatting
+// ==============================
+
+function formatDate(dateString) {
+
+    // Use local date components to avoid timezone shifts
+    const [year, month, day] =
+        dateString.split("-").map(Number);
+
+    const date = new Date(year, month - 1, day);
+
+    // Preserve years below 100
+    date.setFullYear(year);
+
+    return date.toLocaleDateString("en-US", {
+
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+
+    });
+
+}
+
+// ==============================
+// Populate Review Information
+// ==============================
+
+function populateReview() {
+
+    document.getElementById("review-full-name")
+        .textContent = personalInformation.fullName;
+
+    document.getElementById("review-date-of-birth")
+        .textContent = formatDate(
+            personalInformation.dateOfBirth
+        );
+
+    document.getElementById("review-license-number")
+        .textContent = personalInformation.licenseNumber;
+
+    document.getElementById("review-email-address")
+        .textContent = personalInformation.emailAddress;
+
+    // Require confirmation every time information is reviewed
+    confirmInformation.checked = false;
+
+    submitRenewal.disabled = true;
+
+    reviewError.textContent = "";
+
+    statusMessage.textContent = "";
+
+}
+
+// ==============================
+// Edit Information Button
+// ==============================
+
+document.getElementById("edit-information")
+    .addEventListener("click", () => {
+
+        showStep(3);
+
+    });
+
+// ==============================
+// Review Back Button
+// ==============================
+
+document.getElementById("review-back")
+    .addEventListener("click", () => {
+
+        showStep(3);
+
+    });
+
+// ==============================
+// Confirmation Checkbox
+// ==============================
+
+confirmInformation.addEventListener("change", () => {
+
+    // Enable submission only when confirmation is checked
+    submitRenewal.disabled =
+        !confirmInformation.checked;
+
+    reviewError.textContent = "";
+
+    // Announce the button's updated state
+    if (confirmInformation.checked) {
+
+        statusMessage.textContent =
+            "Information confirmed. Submit Renewal is now available.";
 
     } else {
 
-        // Temporary confirmation until Section 2.11
-        alert("Personal information verified!");
+        statusMessage.textContent =
+            "Confirmation removed. Submit Renewal is disabled.";
 
     }
+
+});
+
+// ==============================
+// Renewal Submission
+// ==============================
+
+reviewForm.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    // Verify that the user confirmed their information
+    if (!confirmInformation.checked) {
+
+        reviewError.textContent =
+            "Please confirm your information before submitting.";
+
+        confirmInformation.focus();
+
+        return;
+
+    }
+
+    reviewError.textContent = "";
+
+    // Temporary confirmation until Section 2.12
+    alert("Simulated renewal submitted successfully!");
 
 });

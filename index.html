@@ -75,8 +75,7 @@
                 class="sr-only"
                 role="status"
                 aria-live="polite"
-                aria-atomic="true">
-            </div>
+                aria-atomic="true"></div>
 
             <!-- Screen 1: Renewal Introduction -->
             <section id="step-1"
@@ -113,9 +112,7 @@
                         class="requirements-toggle"
                         aria-expanded="false"
                         aria-controls="renewal-requirements">
-
                     View Renewal Requirements
-
                 </button>
 
                 <div id="renewal-requirements" hidden>
@@ -138,9 +135,7 @@
                     <button type="button"
                             id="start-renewal"
                             class="btn btn-primary">
-
                         Start Renewal
-
                     </button>
 
                 </div>
@@ -239,23 +234,18 @@
                         class="error-message"
                         role="alert"></div>
 
-                    <!-- Navigation buttons -->
                     <div class="button-group">
 
                         <button type="button"
                                 id="eligibility-back"
                                 class="btn btn-secondary">
-
                             Back
-
                         </button>
 
                         <button type="submit"
                                 id="eligibility-continue"
                                 class="btn btn-primary">
-
                             Continue
-
                         </button>
 
                     </div>
@@ -361,23 +351,18 @@
                         class="error-message"
                         role="alert"></div>
 
-                    <!-- Navigation buttons -->
                     <div class="button-group">
 
                         <button type="button"
                                 id="information-back"
                                 class="btn btn-secondary">
-
                             Back
-
                         </button>
 
                         <button type="submit"
                                 id="information-continue"
                                 class="btn btn-primary">
-
                             Continue
-
                         </button>
 
                     </div>
@@ -386,7 +371,128 @@
 
             </section>
 
-            <!-- Additional renewal screens will go here -->
+            <!-- Screen 4: Review and Submission -->
+            <section id="step-4"
+                    class="renewal-screen"
+                    aria-labelledby="step-4-heading"
+                    hidden>
+
+                <p class="step-label">Step 4 of 5</p>
+
+                <h2 id="step-4-heading" tabindex="-1">
+                    Review Your Information
+                </h2>
+
+                <p>
+                    Please review your information before
+                    submitting your simulated driver's license
+                    renewal.
+                </p>
+
+                <!-- Personal information summary -->
+                <section class="review-card"
+                        aria-labelledby="review-information-heading">
+
+                    <h3 id="review-information-heading">
+                        Personal Information
+                    </h3>
+
+                    <dl class="review-list">
+
+                        <div class="review-item">
+
+                            <dt>Full Name</dt>
+
+                            <dd id="review-full-name"></dd>
+
+                        </div>
+
+                        <div class="review-item">
+
+                            <dt>Date of Birth</dt>
+
+                            <dd id="review-date-of-birth"></dd>
+
+                        </div>
+
+                        <div class="review-item">
+
+                            <dt>Driver's License Number</dt>
+
+                            <dd id="review-license-number"></dd>
+
+                        </div>
+
+                        <div class="review-item">
+
+                            <dt>Email Address</dt>
+
+                            <dd id="review-email-address"></dd>
+
+                        </div>
+
+                    </dl>
+
+                    <button type="button"
+                            id="edit-information"
+                            class="btn btn-secondary">
+                        Edit Information
+                    </button>
+
+                </section>
+
+                <!-- Renewal confirmation form -->
+                <form id="review-form">
+
+                    <label class="checkbox-option"
+                        for="confirm-information">
+
+                        <input type="checkbox"
+                            id="confirm-information"
+                            name="confirm-information"
+                            aria-describedby="confirmation-hint"
+                            required>
+
+                        <span>
+                            I confirm that the information provided
+                            is correct and understand that this is
+                            an educational prototype.
+                        </span>
+
+                    </label>
+
+                    <p id="confirmation-hint" class="field-hint">
+                        Confirm your information to enable the
+                        Submit Renewal button.
+                    </p>
+
+                    <!-- Review error message -->
+                    <div id="review-error"
+                        class="error-message"
+                        role="alert"></div>
+
+                    <div class="button-group">
+
+                        <button type="button"
+                                id="review-back"
+                                class="btn btn-secondary">
+                            Back
+                        </button>
+
+                        <button type="submit"
+                                id="submit-renewal"
+                                class="btn btn-primary"
+                                disabled>
+                            Submit Renewal
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Screen 5 will be added in Section 2.12 -->
 
         </div>
 

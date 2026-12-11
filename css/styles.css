@@ -372,6 +372,7 @@ select {
 .error-message:empty {
     margin: 0;
     padding: 0;
+    border: 0;
 }
 
 /* ==============================
@@ -433,6 +434,89 @@ select {
 }
 
 /* ==============================
+    Review Information Card
+============================== */
+
+.review-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--surface);
+    padding: 24px;
+    margin: 24px 0;
+}
+
+.review-card h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.review-list {
+    margin: 0 0 24px;
+}
+
+.review-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+.review-item:first-child {
+    border-top: 1px solid #cbd5e1;
+}
+
+.review-item dt {
+    color: #475569;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.review-item dd {
+    margin: 0;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+    Confirmation Checkbox
+============================== */
+
+.checkbox-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: var(--target-size);
+    padding: 16px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.checkbox-option input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin: 3px 0 0;
+    accent-color: var(--primary);
+}
+
+.checkbox-option:hover {
+    background-color: #e2e8f0;
+}
+
+.checkbox-option:has(input:checked) {
+    background-color: #e2e8f0;
+    border-color: var(--primary);
+}
+
+.checkbox-option:focus-within {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+}
+
+/* ==============================
     Footer
 ============================== */
 
@@ -479,6 +563,14 @@ select {
     }
 
     .form-group input {
+        padding: 12px;
+    }
+
+    .review-card {
+        padding: 16px;
+    }
+
+    .checkbox-option {
         padding: 12px;
     }
 

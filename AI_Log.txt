@@ -20,11 +20,12 @@ Manual Modifications:
 - Refined the overall appearance of the website.
 
 Testing and Verification:
-- Tested navigation between the eligibility and personal information screens.
-- Verified required fields and personal information validation.
-- Tested date of birth, license number, and email address validation.
+- Verified that personal information was correctly displayed on the review screen.
+- Tested the Edit Information and Back buttons.
 - Verified that previously entered information was retained when navigating between screens.
-- Verified interactive target sizes met the minimum 48 x 48 px requirement.
-- Tested keyboard navigation and visible focus indicators.
-- Checked the browser console for JavaScript errors.
+- Tested the confirmation checkbox and its effect on the submission button.
+- Verified the disabled, enabled, hover, and focus states of interactive components.
+- Verified that confirmation was reset after editing personal information.
+- Verified that interactive targets met the minimum 48 x 48 px requirement.
+- Tested keyboard navigation and checked the browser console for JavaScript errors.
 
