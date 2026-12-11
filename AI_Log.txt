@@ -1,0 +1,14 @@
+========================================
+Entry 02 – Prototype Development and Refinement
+========================================
+
+AI Tool: ChatGPT
+Date: 12/10/2026
+
+Prompt: Can you please clean up any errors, grammatical as well, for my site?
+
+Generated Code:
+- HTML clean up and semantic elements.
+- Aided with CSS styling, responsive layouts, and interactive component states.
+- Helped to make sure that the JavaScript functionality worked for expandable content.
+- Made sure I complied with all ARIA attributes and keyboard accessibility features.

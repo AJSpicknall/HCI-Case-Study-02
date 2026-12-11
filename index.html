@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Driver's License Renewal | Utah DLD Prototype</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Keyboard accessibility -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- Website header -->
+    <header class="site-header">
+        <div class="header-container">
+            <h1>Utah Driver License Division</h1>
+            <p>Online Driver Services</p>
+        </div>
+    </header>
+
+    <!-- Educational prototype disclaimer -->
+    <div class="prototype-notice">
+        Educational Prototype — Not an Official Government Service
+    </div>
+
+    <!-- Main website content -->
+    <main id="main-content" tabindex="-1">
+
+        <div class="renewal-container">
+
+            <!-- Renewal progress indicator -->
+            <nav class="progress-navigation" aria-label="Renewal progress">
+
+                <ol class="progress-list">
+
+                    <li class="progress-step current"
+                        aria-current="step">
+                        <span class="step-number">1</span>
+                        <span>Introduction</span>
+                    </li>
+
+                    <li class="progress-step">
+                        <span class="step-number">2</span>
+                        <span>Eligibility</span>
+                    </li>
+
+                    <li class="progress-step">
+                        <span class="step-number">3</span>
+                        <span>Information</span>
+                    </li>
+
+                    <li class="progress-step">
+                        <span class="step-number">4</span>
+                        <span>Review</span>
+                    </li>
+
+                    <li class="progress-step">
+                        <span class="step-number">5</span>
+                        <span>Complete</span>
+                    </li>
+
+                </ol>
+
+            </nav>
+
+            <!-- Screen reader status announcements -->
+            <div id="status-message"
+                class="sr-only"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true">
+            </div>
+
+            <!-- Screen 1: Renewal Introduction -->
+            <section id="step-1" class="renewal-screen" aria-labelledby="step-1-heading">
+
+                <p class="step-label">Step 1 of 5</p>
+
+                <h2 id="step-1-heading" tabindex="-1">
+                    Renew Your Driver's License
+                </h2>
+
+                <p>
+                    Complete your driver's license renewal
+                    through our simple, step-by-step process.
+                </p>
+
+                <h3>Before You Begin</h3>
+
+                <ul class="requirements-list">
+                    <li>
+                        Have your driver's license information ready.
+                    </li>
+                    <li>
+                        Verify your renewal eligibility.
+                    </li>
+                    <li>
+                        Review your information before submitting.
+                    </li>
+                </ul>
+
+                <button type="button"
+                        id="requirements-toggle"
+                        class="requirements-toggle"
+                        aria-expanded="false"
+                        aria-controls="renewal-requirements">
+
+                    View Renewal Requirements
+
+                </button>
+
+                <div id="renewal-requirements" hidden>
+                    <p>
+                        This prototype demonstrates a simulated
+                        driver's license renewal process.
+                    </p>
+
+                    <p>
+                        Please use fictional information only.
+                        No information will be submitted to the
+                        Utah Driver License Division.
+                    </p>
+                </div>
+
+                <div class="button-group">
+                    <button type="button"
+                            id="start-renewal"
+                            class="btn btn-primary">
+
+                        Start Renewal
+
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- Additional renewal screens will go here -->
+
+        </div>
+
+    </main>
+
+    <!-- Website footer -->
+    <footer class="site-footer">
+        <p>
+            Utah DLD Renewal Redesign | CS 3650
+        </p>
+        <p>
+            Created by AJ Spicknall
+        </p>
+    </footer>
+
+</body>
+</html>
