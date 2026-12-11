@@ -20,10 +20,10 @@ Manual Modifications:
 - Refined the overall appearance of the website.
 
 Testing and Verification:
-
-- Tested the website's functionality through Live Server.
-- Verified keyboard navigation and visible focus indicators.
-- Tested expandable content and interactive button states.
-- Verified that buttons met the minimum 48 x 48 px target size.
-- Tested the website's responsiveness on desktop and mobile screen sizes.
+- Tested navigation between the introduction and eligibility screens.
+- Verified eligibility validation for different radio button selections.
+- Tested error messages and required field validation.
+- Verified interactive elements met the minimum 48 x 48 px target size.
+- Tested keyboard navigation and visible focus indicators.
+- Verified that no JavaScript errors appeared in the browser console.
 

@@ -143,75 +143,42 @@
             </section>
 
             <!-- Screen 2: Eligibility Verification -->
-            <section id="step-2"
-                    class="renewal-screen"
-                    aria-labelledby="step-2-heading"
-                    hidden>
-
+            <section id="step-2" class="renewal-screen" aria-labelledby="step-2-heading" hidden>
                 <p class="step-label">Step 2 of 5</p>
-
-                <h2 id="step-2-heading" tabindex="-1">
-                    Verify Your Eligibility
-                </h2>
-
-                <p>
-                    Answer the following questions to determine
-                    whether you can continue with the simulated
-                    online renewal process.
-                </p>
-
+                <h2 id="step-2-heading" tabindex="-1">Verify Your Eligibility</h2>
+                <p>Answer the following questions to determine whether you can continue with the simulated online renewal process.</p>
                 <form id="eligibility-form">
-
                     <fieldset class="question-group">
-
-                        <legend>
-                            1. Do you currently have a Utah driver's license?
-                        </legend>
-
+                        <legend>1. Do you currently have a Utah driver's license?</legend>
                         <label class="radio-option" for="license-yes">
-                            <input type="radio"
-                                id="license-yes"
-                                name="utah-license"
-                                value="yes"
-                                required>
+                            <input type="radio" id="license-yes" name="utah-license" value="yes" required>
                             Yes
                         </label>
-
                         <label class="radio-option" for="license-no">
-                            <input type="radio"
-                                id="license-no"
-                                name="utah-license"
-                                value="no"
-                                required>
+                            <input type="radio" id="license-no" name="utah-license" value="no" required>
                             No
                         </label>
-
                     </fieldset>
-
-                    <div id="eligibility-error"
-                            class="error-message"
-                            role="alert">
-                    </div>
-
+                    <fieldset class="question-group">
+                        <legend>2. Is your personal information on your driver's license still correct?</legend>
+                        <label class="radio-option" for="information-yes">
+                            <input type="radio" id="information-yes" name="information-current" value="yes" required>
+                            Yes
+                        </label>
+                        <label class="radio-option" for="information-no">
+                            <input type="radio" id="information-no" name="information-current" value="no" required>
+                            No
+                        </label>
+                    </fieldset>
+                    <div id="eligibility-error" class="error-message" role="alert"></div>
                     <div class="button-group">
-
-                        <button type="button"
-                                id="eligibility-back"
-                                class="btn btn-secondary">
-                            Back
-                        </button>
-
-                        <button type="submit"
-                                id="eligibility-continue"
-                                class="btn btn-primary">
-                            Continue
-                        </button>
-
+                        <button type="button" id="eligibility-back" class="btn btn-secondary">Back</button>
+                        <button type="submit" id="eligibility-continue" class="btn btn-primary">Continue</button>
                     </div>
-
                 </form>
-
             </section>
+
+            <!-- Additional renewal screens will go here -->
 
         </div>
 
