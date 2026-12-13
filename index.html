@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,7 +30,6 @@
         Educational Prototype — Not an Official Government Service
     </div>
 
-    <!-- Main website content -->
     <main id="main-content" tabindex="-1">
 
         <div class="renewal-container">
@@ -162,7 +160,6 @@
 
                 <form id="eligibility-form">
 
-                    <!-- Question 1 -->
                     <fieldset class="question-group">
 
                         <legend>
@@ -195,7 +192,6 @@
 
                     </fieldset>
 
-                    <!-- Question 2 -->
                     <fieldset class="question-group">
 
                         <legend>
@@ -229,7 +225,6 @@
 
                     </fieldset>
 
-                    <!-- Eligibility error message -->
                     <div id="eligibility-error"
                         class="error-message"
                         role="alert"></div>
@@ -278,7 +273,6 @@
 
                 <form id="information-form" autocomplete="off">
 
-                    <!-- Full name -->
                     <div class="form-group">
 
                         <label for="full-name">
@@ -294,7 +288,6 @@
 
                     </div>
 
-                    <!-- Date of birth -->
                     <div class="form-group">
 
                         <label for="date-of-birth">
@@ -308,7 +301,6 @@
 
                     </div>
 
-                    <!-- Driver's license number -->
                     <div class="form-group">
 
                         <label for="license-number">
@@ -331,7 +323,6 @@
 
                     </div>
 
-                    <!-- Email address -->
                     <div class="form-group">
 
                         <label for="email-address">
@@ -346,7 +337,6 @@
 
                     </div>
 
-                    <!-- Personal information error message -->
                     <div id="information-error"
                         class="error-message"
                         role="alert"></div>
@@ -389,7 +379,6 @@
                     renewal.
                 </p>
 
-                <!-- Personal information summary -->
                 <section class="review-card"
                         aria-labelledby="review-information-heading">
 
@@ -400,35 +389,23 @@
                     <dl class="review-list">
 
                         <div class="review-item">
-
                             <dt>Full Name</dt>
-
                             <dd id="review-full-name"></dd>
-
                         </div>
 
                         <div class="review-item">
-
                             <dt>Date of Birth</dt>
-
                             <dd id="review-date-of-birth"></dd>
-
                         </div>
 
                         <div class="review-item">
-
                             <dt>Driver's License Number</dt>
-
                             <dd id="review-license-number"></dd>
-
                         </div>
 
                         <div class="review-item">
-
                             <dt>Email Address</dt>
-
                             <dd id="review-email-address"></dd>
-
                         </div>
 
                     </dl>
@@ -441,7 +418,6 @@
 
                 </section>
 
-                <!-- Renewal confirmation form -->
                 <form id="review-form">
 
                     <label class="checkbox-option"
@@ -466,7 +442,6 @@
                         Submit Renewal button.
                     </p>
 
-                    <!-- Review error message -->
                     <div id="review-error"
                         class="error-message"
                         role="alert"></div>
@@ -492,7 +467,113 @@
 
             </section>
 
-            <!-- Screen 5 will be added in Section 2.12 -->
+            <!-- Screen 5: Renewal Confirmation -->
+            <section id="step-5"
+                    class="renewal-screen"
+                    aria-labelledby="step-5-heading"
+                    hidden>
+
+                <p class="step-label">Step 5 of 5</p>
+
+                <div class="confirmation-header">
+
+                    <!-- Decorative success icon -->
+                    <div class="success-icon" aria-hidden="true">
+                        &#10003;
+                    </div>
+
+                    <h2 id="step-5-heading" tabindex="-1">
+                        Renewal Complete!
+                    </h2>
+
+                    <p>
+                        Your simulated driver's license renewal
+                        has been successfully completed.
+                    </p>
+
+                </div>
+
+                <!-- Confirmation details -->
+                <section class="confirmation-card"
+                        aria-labelledby="confirmation-heading">
+
+                    <h3 id="confirmation-heading">
+                        Renewal Confirmation
+                    </h3>
+
+                    <dl class="review-list">
+
+                        <div class="review-item">
+
+                            <dt>Confirmation Number</dt>
+
+                            <dd id="confirmation-number"></dd>
+
+                        </div>
+
+                        <div class="review-item">
+
+                            <dt>Applicant</dt>
+
+                            <dd id="confirmation-name"></dd>
+
+                        </div>
+
+                        <div class="review-item">
+
+                            <dt>Submission Date</dt>
+
+                            <dd id="confirmation-date"></dd>
+
+                        </div>
+
+                        <div class="review-item">
+
+                            <dt>Status</dt>
+
+                            <dd class="success-text">
+                                Successfully Completed
+                            </dd>
+
+                        </div>
+
+                    </dl>
+
+                </section>
+
+                <!-- Next steps -->
+                <section class="next-steps"
+                        aria-labelledby="next-steps-heading">
+
+                    <h3 id="next-steps-heading">
+                        What Happens Next?
+                    </h3>
+
+                    <p>
+                        You have completed the simulated renewal
+                        process. No information has been submitted
+                        to the Utah Driver License Division, and
+                        no actual license will be issued.
+                    </p>
+
+                    <p>
+                        You may start a new renewal to repeat
+                        the demonstration.
+                    </p>
+
+                </section>
+
+                <div class="button-group">
+
+                    <button type="button"
+                            id="restart-renewal"
+                            class="btn btn-primary">
+                        Start New Renewal
+                    </button>
+
+                </div>
+
+            </section>
 
         </div>
 

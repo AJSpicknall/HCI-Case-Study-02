@@ -1,4 +1,3 @@
-
 // ==============================
 // Renewal Requirements Toggle
 // ==============================
@@ -42,6 +41,8 @@ const progressSteps =
 const statusMessage =
     document.getElementById("status-message");
 
+let currentStep = 1;
+
 function showStep(stepNumber) {
 
     const targetScreen =
@@ -51,6 +52,8 @@ function showStep(stepNumber) {
         return;
     }
 
+    currentStep = stepNumber;
+
     // Hide inactive screens
     renewalScreens.forEach(screen => {
 
@@ -58,20 +61,27 @@ function showStep(stepNumber) {
 
     });
 
-    // Update the progress indicator
+    // Update progress indicator
     progressSteps.forEach((step, index) => {
+
+        const isCurrent =
+            index === stepNumber - 1;
+
+        const isCompleted =
+            index < stepNumber - 1 ||
+            stepNumber === 5;
 
         step.classList.toggle(
             "current",
-            index === stepNumber - 1
+            isCurrent
         );
 
         step.classList.toggle(
             "completed",
-            index < stepNumber - 1
+            isCompleted
         );
 
-        if (index === stepNumber - 1) {
+        if (isCurrent) {
 
             step.setAttribute("aria-current", "step");
 
@@ -83,13 +93,15 @@ function showStep(stepNumber) {
 
     });
 
-    // Move keyboard focus to the new screen heading
+    // Move focus to the new screen heading
     const heading = document.getElementById(
         `step-${stepNumber}-heading`
     );
 
     if (heading) {
+
         heading.focus({ preventScroll: true });
+
     }
 
     // Return to the top of the page
@@ -118,7 +130,6 @@ const eligibilityForm =
 const eligibilityError =
     document.getElementById("eligibility-error");
 
-// Back button
 document.getElementById("eligibility-back")
     .addEventListener("click", () => {
 
@@ -126,14 +137,12 @@ document.getElementById("eligibility-back")
 
     });
 
-// Clear the error when an answer changes
 eligibilityForm.addEventListener("change", () => {
 
     eligibilityError.textContent = "";
 
 });
 
-// Validate eligibility answers
 eligibilityForm.addEventListener("submit", event => {
 
     event.preventDefault();
@@ -190,15 +199,21 @@ let personalInformation = {};
 // Date of Birth Validation
 // ==============================
 
-const today = new Date();
+function updateMaximumDate() {
 
-const localDate = new Date(
-    today.getTime() - today.getTimezoneOffset() * 60000
-);
+    const today = new Date();
 
-// Prevent future dates of birth
-dateOfBirth.max =
-    localDate.toISOString().split("T")[0];
+    const localDate = new Date(
+        today.getTime() -
+        today.getTimezoneOffset() * 60000
+    );
+
+    dateOfBirth.max =
+        localDate.toISOString().split("T")[0];
+
+}
+
+updateMaximumDate();
 
 // ==============================
 // Personal Information Navigation
@@ -260,7 +275,7 @@ informationForm.addEventListener("submit", event => {
 
     }
 
-    // Store the information for the review screen
+    // Store information for the review screen
     personalInformation = {
 
         fullName: name,
@@ -276,7 +291,6 @@ informationForm.addEventListener("submit", event => {
 
     };
 
-    // Clear validation errors
     informationError.textContent = "";
 
     informationForm.querySelectorAll("[aria-invalid]")
@@ -286,10 +300,8 @@ informationForm.addEventListener("submit", event => {
 
         });
 
-    // Populate the review screen
     populateReview();
 
-    // Continue to the review screen
     showStep(4);
 
 });
@@ -316,13 +328,11 @@ const submitRenewal =
 
 function formatDate(dateString) {
 
-    // Use local date components to avoid timezone shifts
     const [year, month, day] =
         dateString.split("-").map(Number);
 
     const date = new Date(year, month - 1, day);
 
-    // Preserve years below 100
     date.setFullYear(year);
 
     return date.toLocaleDateString("en-US", {
@@ -394,13 +404,11 @@ document.getElementById("review-back")
 
 confirmInformation.addEventListener("change", () => {
 
-    // Enable submission only when confirmation is checked
     submitRenewal.disabled =
         !confirmInformation.checked;
 
     reviewError.textContent = "";
 
-    // Announce the button's updated state
     if (confirmInformation.checked) {
 
         statusMessage.textContent =
@@ -416,6 +424,63 @@ confirmInformation.addEventListener("change", () => {
 });
 
 // ==============================
+// Confirmation Screen Elements
+// ==============================
+
+const confirmationNumber =
+    document.getElementById("confirmation-number");
+
+const confirmationName =
+    document.getElementById("confirmation-name");
+
+const confirmationDate =
+    document.getElementById("confirmation-date");
+
+let renewalCompleted = false;
+
+// ==============================
+// Generate Confirmation Number
+// ==============================
+
+function generateConfirmationNumber() {
+
+    const randomValues = new Uint32Array(1);
+
+    window.crypto.getRandomValues(randomValues);
+
+    const identifier = randomValues[0]
+        .toString(16)
+        .padStart(8, "0")
+        .toUpperCase();
+
+    return `DEMO-${identifier}`;
+
+}
+
+// ==============================
+// Populate Confirmation Screen
+// ==============================
+
+function populateConfirmation() {
+
+    confirmationNumber.textContent =
+        generateConfirmationNumber();
+
+    confirmationName.textContent =
+        personalInformation.fullName;
+
+    confirmationDate.textContent =
+        new Date().toLocaleDateString("en-US", {
+
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+
+        });
+
+}
+
+// ==============================
 // Renewal Submission
 // ==============================
 
@@ -423,7 +488,14 @@ reviewForm.addEventListener("submit", event => {
 
     event.preventDefault();
 
-    // Verify that the user confirmed their information
+    // Prevent repeated or out-of-sequence submission
+    if (renewalCompleted || currentStep !== 4) {
+
+        return;
+
+    }
+
+    // Verify user confirmation
     if (!confirmInformation.checked) {
 
         reviewError.textContent =
@@ -437,7 +509,111 @@ reviewForm.addEventListener("submit", event => {
 
     reviewError.textContent = "";
 
-    // Temporary confirmation until Section 2.12
-    alert("Simulated renewal submitted successfully!");
+    // Prevent repeated submission
+    submitRenewal.disabled = true;
+
+    // Populate confirmation details
+    populateConfirmation();
+
+    renewalCompleted = true;
+
+    // Display the confirmation screen
+    showStep(5);
+
+    // Announce successful completion
+    statusMessage.textContent =
+        "Your simulated driver's license renewal " +
+        "has been successfully completed.";
 
 });
+
+// ==============================
+// Reset Renewal Process
+// ==============================
+
+function resetRenewal() {
+
+    // Reset all form values
+    eligibilityForm.reset();
+
+    informationForm.reset();
+
+    reviewForm.reset();
+
+    // Clear stored personal information
+    personalInformation = {};
+
+    renewalCompleted = false;
+
+    // Clear error messages
+    eligibilityError.textContent = "";
+
+    informationError.textContent = "";
+
+    reviewError.textContent = "";
+
+    // Clear invalid field attributes
+    informationForm.querySelectorAll("[aria-invalid]")
+        .forEach(input => {
+
+            input.removeAttribute("aria-invalid");
+
+        });
+
+    // Clear review information
+    document.getElementById("review-full-name")
+        .textContent = "";
+
+    document.getElementById("review-date-of-birth")
+        .textContent = "";
+
+    document.getElementById("review-license-number")
+        .textContent = "";
+
+    document.getElementById("review-email-address")
+        .textContent = "";
+
+    // Clear confirmation information
+    confirmationNumber.textContent = "";
+
+    confirmationName.textContent = "";
+
+    confirmationDate.textContent = "";
+
+    // Reset submission button
+    confirmInformation.checked = false;
+
+    submitRenewal.disabled = true;
+
+    // Reset expandable requirements
+    requirementsToggle.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+    requirementsToggle.textContent =
+        "View Renewal Requirements";
+
+    renewalRequirements.hidden = true;
+
+    // Refresh maximum date of birth
+    updateMaximumDate();
+
+    // Clear previous status announcements
+    statusMessage.textContent = "";
+
+    // Return to the introduction screen
+    showStep(1);
+
+    statusMessage.textContent =
+        "A new renewal has been started. " +
+        "Previous information has been cleared.";
+
+}
+
+// ==============================
+// Start New Renewal Button
+// ==============================
+
+document.getElementById("restart-renewal")
+    .addEventListener("click", resetRenewal);

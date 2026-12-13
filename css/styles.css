@@ -1,4 +1,3 @@
-
 /* ==============================
     Global Design Variables
 ============================== */
@@ -517,6 +516,87 @@ select {
 }
 
 /* ==============================
+    Renewal Confirmation Screen
+============================== */
+
+.confirmation-header {
+    text-align: center;
+    padding: 16px 0 24px;
+}
+
+.success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 16px;
+    border: 3px solid var(--success);
+    border-radius: 50%;
+    background-color: #dcfce7;
+    color: var(--success);
+    font-size: 44px;
+    font-weight: bold;
+}
+
+.confirmation-header h2 {
+    color: var(--success);
+    font-size: 32px;
+    margin: 16px 0;
+}
+
+.confirmation-header p {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.confirmation-card {
+    padding: 24px;
+    margin: 24px 0;
+    border: 1px solid var(--success);
+    border-radius: 8px;
+    background-color: #f0fdf4;
+}
+
+.confirmation-card h3 {
+    color: var(--success);
+    margin-top: 0;
+}
+
+.confirmation-card .review-list {
+    margin-bottom: 0;
+}
+
+.confirmation-card .review-item {
+    border-color: #bbd7c2;
+}
+
+.confirmation-card .review-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.confirmation-card .success-text {
+    color: var(--success);
+}
+
+.next-steps {
+    padding: 16px;
+    margin: 24px 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--background);
+}
+
+.next-steps h3 {
+    margin-top: 0;
+}
+
+.next-steps p:last-child {
+    margin-bottom: 0;
+}
+
+/* ==============================
     Footer
 ============================== */
 
@@ -572,6 +652,20 @@ select {
 
     .checkbox-option {
         padding: 12px;
+    }
+
+    .confirmation-card {
+        padding: 16px;
+    }
+
+    .confirmation-header h2 {
+        font-size: 26px;
+    }
+
+    .success-icon {
+        width: 64px;
+        height: 64px;
+        font-size: 36px;
     }
 
 }
