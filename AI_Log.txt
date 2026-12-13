@@ -20,11 +20,12 @@ Manual Modifications:
 - Refined the overall appearance of the website.
 
 Testing and Verification:
-- Tested the complete five-step driver's license renewal process.
-- Verified that the confirmation screen displayed the correct applicant information, confirmation number, and submission date.
-- Tested successful submission and progress indicator updates.
-- Verified that starting a new renewal cleared all previously entered information and reset the application.
-- Tested keyboard navigation and visible focus indicators.
-- Verified that the Start New Renewal button met the minimum 48 x 48 px interactive target requirement.
-- Checked the browser console for JavaScript errors.
+- Tested missing and invalid personal information.
+- Verified that individual error messages were displayed underneath invalid fields.
+- Verified that valid information was retained when other fields contained errors.
+- Tested error recovery by correcting invalid information.
+- Verified that keyboard focus moved to the first invalid field.
+- Inspected the aria-invalid and aria-describedby attributes.
+- Verified that valid information allowed users to continue to the review screen.
+- Tested the application reset and checked the browser console for JavaScript errors.
 

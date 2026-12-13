@@ -684,3 +684,28 @@ select {
     }
 
 }
+
+/* ==============================
+    Accessible Field Validation
+============================== */
+
+.field-error {
+    color: var(--error);
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.form-group input[aria-invalid="true"] {
+    border: 2px solid var(--error);
+    background-color: #fef2f2;
+}
+
+.form-group input[aria-invalid="true"]:focus {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+}
+
+.form-group:has(input[aria-invalid="true"]) label {
+    color: var(--error);
+}
