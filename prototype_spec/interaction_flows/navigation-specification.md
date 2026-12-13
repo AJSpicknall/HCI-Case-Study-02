@@ -7,7 +7,7 @@ The purpose of the navigation system is to guide users through the driver's lice
 ## Screen Transitions
 
 | Current Screen | User Action | Condition | Destination |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Introduction | Start Renewal | None | Eligibility |
 | Eligibility | Continue | Both answers are Yes | Personal Information |
 | Eligibility | Continue | Either answer is No | Remain on Eligibility |
