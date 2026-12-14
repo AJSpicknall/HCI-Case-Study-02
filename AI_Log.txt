@@ -20,12 +20,12 @@ Manual Modifications:
 - Refined the overall appearance of the website.
 
 Testing and Verification:
-- Tested missing and invalid personal information.
-- Verified that individual error messages were displayed underneath invalid fields.
-- Verified that valid information was retained when other fields contained errors.
-- Tested error recovery by correcting invalid information.
-- Verified that keyboard focus moved to the first invalid field.
-- Inspected the aria-invalid and aria-describedby attributes.
-- Verified that valid information allowed users to continue to the review screen.
-- Tested the application reset and checked the browser console for JavaScript errors.
+- Tested the simulated asynchronous renewal submission process.
+- Verified that loading indicators and descriptive status messages appeared during processing.
+- Verified that submission and navigation controls were disabled to prevent duplicate submissions.
+- Tested simulated submission failures and successful retries.
+- Verified that personal information was retained after a failed submission.
+- Inspected the aria-busy attribute and live status region.
+- Verified that successful submissions navigated to the confirmation screen.
+- Checked the browser console for unexpected JavaScript errors.
 
